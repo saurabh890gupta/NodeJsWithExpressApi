@@ -46,8 +46,8 @@ var config = require('../Controller/comsecret');
 
 const Nexmo = require('nexmo')
 const nexmo = new Nexmo({
-    apiKey: '72da6162',
-    apiSecret: 'p2asv7YnXpuHBMHV'
+    apiKey: process.env.apiKey,
+    apiSecret: process.env.apiSecret
   },{debug:true});
 
 
@@ -278,13 +278,13 @@ module.exports.Signup = (req, res) => {
                                     var transporter = nodemailer.createTransport({
                                         service: 'gmail',
                                         auth: {
-                                            user: 'jssaurabh.gupta786@gmail.com',
-                                            pass: 'Kumar@123'
+                                            user: process.env.email,
+                                            pass: process.env.pass
                                         }
                                     });
-                                    var maillist = [mydata.email, 'jssaurabh.gupta786@gmail.com'];
+                                    var maillist = [mydata.email,req.body.emaillist];
                                     var mailOptions = {
-                                        from: 'jssaurabh.gupta786@gmail.com',
+                                        from: process.env.email,
                                         to: maillist,
                                         subject: 'Sending Email using saurabhProperty',
                                         text: 'you are success fully signup! in "" '  + mydata.email,
@@ -367,13 +367,13 @@ module.exports.Propertydetail = (req, res) => {
                     var transporter = nodemailer.createTransport({
                         service: 'gmail',
                         auth: {
-                            user: 'jssaurabh.gupta786@gmail.com',
-                            pass: 'Kumar@123'
+                            user: process.env.email,
+                            pass: process.env.password
                         }
                     });
-                    var maillist = [mydata.email, 'jssaurabh.gupta786@gmail.com'];
+                    var maillist = [mydata.email, process.env.emaillist];
                     var mailOptions = {
-                        from: 'jssaurabh.gupta786@gmail.com',
+                        from: process.env.email,
                         to: maillist,
                         subject: 'Sending Email using saurabhProperty',
                         text: 'you are success fully signup! in' + mydata.email,
@@ -518,12 +518,12 @@ module.exports.Forgetpassword = (req, res) => {
                 var transporter = nodemailer.createTransport({
                     service: 'gmail',
                     auth: {
-                        user: 'jssaurabh.gupta786@gmail.com',
-                        pass: 'Kumar@123'
+                        user: process.env.email,
+                        pass: process.env.password
                     }});
-                var maillist = [result.email, 'jssaurabh.gupta786@gmail.com'];
+                var maillist = [result.email, process.env.emaillist];
                 var mailOptions = {
-                    from: 'jssaurabh.gupta786@gmail.com',
+                    from:process.env.email,
                     to:  maillist,
                     subject: 'Sending Email using Node.js',
                     text: 'you are success fully login!',
@@ -700,13 +700,13 @@ module.exports.Contactus = (req, res) => {
                     var transporter = nodemailer.createTransport({
                         service: 'gmail',
                         auth: {
-                            user: 'jssaurabh.gupta786@gmail.com',
-                            pass: 'Kumar@123'
+                            user: process.env.email,
+                            pass: process.env.password
                         }
                     });
-                    var maillist = [formData.email, 'jssaurabh.gupta786@gmail.com'];
+                    var maillist = [formData.email, process.env.emaillist];
                     var mailOptions = {
-                        from: 'jssaurabh.gupta786@gmail.com',
+                        from: process.env.email,
                         to: maillist,
                         subject: 'Sending Email using saurabhProperty',
                         text: 'contact by ' + formData.email + " " + " " + formData.contact,
@@ -1072,7 +1072,7 @@ module.exports.Whatsappm=(req ,res)=>{
 client.messages
       .create({
         body: 'Hello there!',
-        from: 'whatsapp:+14155238886',
+        from: process.env.Whatsappm
         to: 'whatsapp:7398894383'
       })
       .then(message => console.log(message.sid))
